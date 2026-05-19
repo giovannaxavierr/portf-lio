@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================================================
+    TÍTULO DA ABA DO NAVEGADOR — troque pelo seu nome
+  ============================================================ -->
+  <title>Giovanna — Portfólio</title>
+
+  <!-- Fontes: Cormorant (serif elegante) + DM Sans (corpo limpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       PALETA DE CORES — coral terracota
+       Se quiser mudar a cor de destaque, troque os valores abaixo
+    ============================================================ */
+    :root {
+      --coral-deep:   #993C1D;
+      --coral-mid:    #D85A30;
+      --coral-light:  #F0997B;
+      --coral-pale:   #FAECE7;
+      --coral-border: #F5C4B3;
+
+      --text-primary:   #1A1816;
+      --text-secondary: #5F5E5A;
+      --text-tertiary:  #888780;
+      --border:         rgba(0,0,0,0.09);
+      --bg:             #FDFAF8;
+      --bg-card:        #F6F1EE;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       LAYOUT GERAL
+    ============================================================ */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--coral-mid);
+      margin-bottom: 28px;
+    }
+
+    /* ============================================================
+       NAVEGAÇÃO
+    ============================================================ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+    }
+
+    .nav-name {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral-deep);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--coral-mid); }
+
+    /* ============================================================
+       HERO — SOBRE MIM
+       Edite: nome, área, bio
+    ============================================================ */
+    #sobre {
+      padding-top: 72px;
+      padding-bottom: 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 170px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .hero-role {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral-mid);
+      margin-bottom: 16px;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant', serif;
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-accent {
+      width: 36px;
+      height: 2px;
+      background: var(--coral-mid);
+      border-radius: 1px;
+      margin-bottom: 20px;
+    }
+
+    .hero-bio {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 420px;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 190px;
+      background: var(--coral-pale);
+      border: 0.5px solid var(--coral-border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       TROQUE A FOTO:
+       Descomente o bloco abaixo e apague o .avatar-placeholder
+       Coloque a imagem na mesma pasta do arquivo HTML
+    ============================================================
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    */
+
+    .avatar-placeholder {
+      font-family: 'Cormorant', serif;
+      font-size: 48px;
+      color: var(--coral-mid);
+      line-height: 1;
+    }
+
+    .avatar-hint {
+      font-size: 10px;
+      color: var(--coral-deep);
+      letter-spacing: 0.06em;
+    }
+
+    /* ============================================================
+       EXPERIÊNCIA
+       Para adicionar um item: copie um bloco .exp-row no HTML
+    ============================================================ */
+    .exp-list { display: flex; flex-direction: column; gap: 32px; }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 28px;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .exp-date {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      padding-top: 2px;
+      line-height: 1.7;
+    }
+
+    .exp-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .exp-company {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .exp-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       PROJETOS
+       Para adicionar um projeto: copie um bloco .project-card no HTML
+    ============================================================ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border-radius: 4px;
+      border: 0.5px solid var(--border);
+      padding: 22px 24px;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover { border-color: var(--coral-light); }
+
+    .project-tag {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral-mid);
+      margin-bottom: 8px;
+    }
+
+    .project-name {
+      font-family: 'Cormorant', serif;
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       HABILIDADES
+       Adicione ou remova <span class="tag"> ou <span class="tag-neutral">
+       tag = coral (destaque) | tag-neutral = cinza (ferramentas/soft)
+    ============================================================ */
+    .skills-groups { display: flex; flex-direction: column; gap: 28px; }
+
+    .skills-group-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 12px;
+    }
+
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 0.5px solid var(--coral-light);
+      color: var(--coral-deep);
+      background: var(--coral-pale);
+      letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+
+    .tag:hover { background: var(--coral-border); }
+
+    .tag-neutral {
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 0.5px solid rgba(0,0,0,0.12);
+      color: var(--text-secondary);
+      background: #F0EDE9;
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       CERTIFICAÇÕES
+       Para adicionar: copie um bloco .cert-row no HTML
+    ============================================================ */
+    .cert-list { display: flex; flex-direction: column; }
+
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .cert-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .cert-name {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .cert-issuer {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .cert-year {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       CONTATO
+       Edite: e-mail, LinkedIn, Instagram (ou remova campos)
+    ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .contact-item {
+      padding: 20px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .contact-item:nth-child(odd) { padding-right: 32px; }
+    .contact-item:nth-child(even) { padding-left: 32px; border-left: 0.5px solid var(--border); }
+    .contact-item:nth-last-child(-n+2) { border-bottom: none; }
+
+    .contact-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral-mid);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    a.contact-value:hover { color: var(--coral-mid); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .footer-dot {
+      display: inline-block;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--coral-light);
+      margin: 0 8px;
+      vertical-align: middle;
+    }
+
+    /* ============================================================
+       ANIMAÇÕES
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVO — celular
+    ============================================================ */
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .avatar { display: none; }
+      .hero-name { font-size: 38px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-item:nth-child(even) { padding-left: 0; border-left: none; }
+      .exp-row { grid-template-columns: 1fr; gap: 4px; }
+      .exp-date { color: var(--coral-mid); font-size: 11px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+    NAVEGAÇÃO
+  ============================================================ -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <!-- EDITE: seu nome abreviado ou apelido -->
+        <a href="#sobre" class="nav-name">Giovanna</a>
+        <ul class="nav-links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#experiencia">Experiência</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#certificacoes">Certificações</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <!-- ============================================================
+        HERO — SOBRE MIM
+        EDITE: hero-role, hero-name, hero-bio
+      ============================================================ -->
+      <section id="sobre">
+        <div class="hero-grid">
+          <div>
+            <!-- EDITE: sua área e cidade -->
+            <p class="hero-role">Publicidade &amp; Marketing · São Paulo</p>
+
+            <!-- EDITE: seu nome completo -->
+            <h1 class="hero-name">Giovanna<br>Sobrenome</h1>
+
+            <div class="hero-accent"></div>
+
+            <!-- EDITE: sua bio em 2–3 frases -->
+            <p class="hero-bio">
+              Estudante de Publicidade e Propaganda com experiência em mídia paga e interesse em branding, estratégia criativa e direção de arte. Apaixonada por comunicação desde os fandoms — hoje transformando essa energia em projetos com propósito.
+            </p>
+          </div>
+
+          <!-- FOTO: coloque sua foto na mesma pasta do HTML,
+               troque "foto.jpg" pelo nome do seu arquivo,
+               e apague o bloco .avatar-placeholder abaixo -->
+          <div class="avatar">
+            <!--
+            <img src="foto.jpg" alt="Foto de Giovanna">
+            -->
+            <span class="avatar-placeholder">G</span>
+            <span class="avatar-hint">sua foto aqui</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+        EXPERIÊNCIA
+        Para adicionar: copie o bloco .exp-row e edite os campos
+      ============================================================ -->
+      <section id="experiencia" class="fade-in">
+        <p class="section-label">Experiência</p>
+        <div class="exp-list">
+
+          <div class="exp-row">
+            <span class="exp-date">2024 — presente</span>
+            <div>
+              <!-- EDITE: cargo, empresa, descrição -->
+              <p class="exp-title">Estagiária de Mídia Paga</p>
+              <p class="exp-company">Alumia Educacional · Grupo Cogna</p>
+              <p class="exp-desc">Gestão de campanhas de tráfego pago, análise de dados e estratégias de captação de alunos. Otimização de performance e elaboração de relatórios de resultados.</p>
+            </div>
+          </div>
+
+          <div class="exp-row">
+            <span class="exp-date">2023 — 2024</span>
+            <div>
+              <p class="exp-title">Graduação em andamento</p>
+              <p class="exp-company">FAM · São Paulo</p>
+              <p class="exp-desc">Publicidade e Propaganda com foco em branding, criação e comunicação estratégica. Transferência de FMU após dois semestres.</p>
+            </div>
+          </div>
+
+          <!-- ADICIONAR EXPERIÊNCIA — descomente e edite:
+          <div class="exp-row">
+            <span class="exp-date">ANO — ANO</span>
+            <div>
+              <p class="exp-title">Seu cargo</p>
+              <p class="exp-company">Empresa</p>
+              <p class="exp-desc">O que você fez.</p>
+            </div>
+          </div>
+          -->
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+        PROJETOS
+        Para adicionar: copie o bloco .project-card e edite os campos
+      ============================================================ -->
+      <section id="projetos" class="fade-in">
+        <p class="section-label">Projetos acadêmicos</p>
+        <div class="projects-grid">
+
+          <div class="project-card">
+            <!-- EDITE: tag, nome do projeto, descrição -->
+            <p class="project-tag">Branding · Campanha</p>
+            <h3 class="project-name">Good Girl — Carolina Herrera</h3>
+            <p class="project-desc">Campanha de comunicação explorando identidade de marca e posicionamento aspiracional para o perfume.</p>
+          </div>
+
+          <div class="project-card">
+            <p class="project-tag">Causa social · Criação</p>
+            <h3 class="project-name">ABRAz</h3>
+            <p class="project-desc">Peças de comunicação para ONG de apoio a cuidadores de Alzheimer, com foco em empatia e alcance de público.</p>
+          </div>
+
+          <div class="project-card">
+            <p class="project-tag">Entretenimento · Conteúdo</p>
+            <h3 class="project-name">Alquimia do Destino</h3>
+            <p class="project-desc">Campanha criativa com storytelling, estratégia de conteúdo e identidade visual para produto de entretenimento.</p>
+          </div>
+
+          <div class="project-card">
+            <p class="project-tag">Agência · Estratégia</p>
+            <h3 class="project-name">Starlight Agency</h3>
+            <p class="project-desc">Projeto integrador com planejamento de comunicação, criação e apresentação de briefing completo.</p>
+          </div>
+
+          <!-- ADICIONAR PROJETO — descomente e edite:
+          <div class="project-card">
+            <p class="project-tag">Categoria · Tipo</p>
+            <h3 class="project-name">Nome do Projeto</h3>
+            <p class="project-desc">O que você fez e qual foi o resultado.</p>
+          </div>
+          -->
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+        HABILIDADES
+        tag = coral (competências criativas/estratégicas)
+        tag-neutral = cinza (ferramentas e soft skills)
+        Adicione ou remova <span> conforme necessário
+      ============================================================ -->
+      <section id="habilidades" class="fade-in">
+        <p class="section-label">Habilidades</p>
+        <div class="skills-groups">
+
+          <div class="skills-group">
+            <p class="skills-group-label">Mídia &amp; Performance</p>
+            <div class="tags-wrap">
+              <!-- EDITE: adicione ou remova tags -->
+              <span class="tag">Tráfego pago</span>
+              <span class="tag">Meta Ads</span>
+              <span class="tag">Google Ads</span>
+              <span class="tag">Análise de dados</span>
+              <span class="tag">Captação de leads</span>
+              <span class="tag">Relatórios de performance</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <p class="skills-group-label">Criação &amp; Estratégia</p>
+            <div class="tags-wrap">
+              <span class="tag">Branding</span>
+              <span class="tag">Copywriting</span>
+              <span class="tag">Estratégia de conteúdo</span>
+              <span class="tag">Storytelling</span>
+              <span class="tag">Direção de arte</span>
+              <span class="tag">Briefing</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <p class="skills-group-label">Ferramentas</p>
+            <div class="tags-wrap">
+              <span class="tag-neutral">Canva</span>
+              <span class="tag-neutral">Meta Business Suite</span>
+              <span class="tag-neutral">Google Analytics</span>
+              <span class="tag-neutral">Excel / Planilhas</span>
+              <span class="tag-neutral">PowerPoint</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <p class="skills-group-label">Soft skills</p>
+            <div class="tags-wrap">
+              <span class="tag-neutral">Comunicação</span>
+              <span class="tag-neutral">Colaboração</span>
+              <span class="tag-neutral">Organização</span>
+              <span class="tag-neutral">Criatividade</span>
+              <span class="tag-neutral">Pesquisa</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+        CERTIFICAÇÕES
+        Para adicionar: copie o bloco .cert-row e edite os campos
+      ============================================================ -->
+      <section id="certificacoes" class="fade-in">
+        <p class="section-label">Certificações</p>
+        <div class="cert-list">
+
+          <div class="cert-row">
+            <!-- EDITE: nome, instituição, ano -->
+            <div>
+              <p class="cert-name">Marketing de influência e relações públicas</p>
+              <p class="cert-issuer">EBAC</p>
+            </div>
+            <span class="cert-year">2024</span>
+          </div>
+
+          <div class="cert-row">
+            <div>
+              <p class="cert-name">Dados e tendências em marketing</p>
+              <p class="cert-issuer">PUCRS</p>
+            </div>
+            <span class="cert-year">2024</span>
+          </div>
+
+          <div class="cert-row">
+            <div>
+              <p class="cert-name">Personas e jornada do cliente — Ford</p>
+              <p class="cert-issuer">Case acadêmico · Novo Territory &amp; Mustang GT 2024</p>
+            </div>
+            <span class="cert-year">2024</span>
+          </div>
+
+          <!-- ADICIONAR CERTIFICAÇÃO — descomente e edite:
+          <div class="cert-row">
+            <div>
+              <p class="cert-name">Nome da certificação</p>
+              <p class="cert-issuer">Instituição</p>
+            </div>
+            <span class="cert-year">ANO</span>
+          </div>
+          -->
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+        CONTATO
+        EDITE: e-mail, LinkedIn e outros links
+      ============================================================ -->
+      <section id="contato" class="fade-in">
+        <p class="section-label">Contato</p>
+        <div class="contact-grid">
+
+          <div class="contact-item">
+            <p class="contact-label">E-mail</p>
+            <!-- EDITE: seu e-mail -->
+            <a href="mailto:seu@email.com" class="contact-value">seu@email.com</a>
+          </div>
+
+          <div class="contact-item">
+            <p class="contact-label">LinkedIn</p>
+            <!-- EDITE: seu LinkedIn -->
+            <a href="https://linkedin.com/in/seuusuario" target="_blank" class="contact-value">linkedin.com/in/seuusuario</a>
+          </div>
+
+          <div class="contact-item">
+            <p class="contact-label">Localização</p>
+            <span class="contact-value">São Paulo, SP</span>
+          </div>
+
+          <div class="contact-item">
+            <p class="contact-label">Currículo</p>
+            <!-- EDITE: coloque o link do seu currículo em PDF ou Google Drive -->
+            <a href="#" class="contact-value">baixar PDF →</a>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+    FOOTER
+    EDITE: seu nome e ano
+  ============================================================ -->
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+      <span class="footer-copy">© 2025 Giovanna</span>
+      <span class="footer-copy">
+        portfólio
+        <span class="footer-dot"></span>
+        publicidade
+        <span class="footer-dot"></span>
+        são paulo
+      </span>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+    ANIMAÇÃO DE SCROLL — não precisa editar
+  ============================================================ -->
+  <script>
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
